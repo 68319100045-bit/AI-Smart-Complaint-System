@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="th">
+<!-- ==================== [START] HEAD / โครงสร้างส่วนหัวเอกสาร ==================== -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Complaint System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- ==================== [END] HEAD ==================== -->
+
+<body>
+
+    <!-- ==================== [START] HEADER / แถบหัวเว็บและเมนูหลัก ==================== -->
+    <header>
+        <div class="header-inner">
+
+            <!-- [START] โลโก้และชื่อหน่วยงาน -->
+            <div class="header-brand">
+                <div class="logo-circle" title="เทศบาลตำบลแพรกหา">
+                    <img
+                        src="images/logo.jpg"
+                        alt="โลโก้เทศบาลตำบลแพรกหา"
+                        onload="this.nextElementSibling.style.display='none'"
+                        onerror="this.style.display='none'"
+                    >
+                    <svg viewBox="0 0 100 100" aria-label="ตราสัญลักษณ์เทศบาลตำบลแพรกหา">
+                        <circle cx="50" cy="50" r="45" fill="#1e3a8a" stroke="#fbbf24" stroke-width="4" />
+                        <path d="M50 22 L66 35 L60 66 L40 66 L34 35 Z" fill="#fef08a" stroke="#b45309" stroke-width="2" />
+                        <path d="M26 70 Q50 58 74 70" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+                        <path d="M30 77 Q50 67 70 77" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="50" cy="44" r="7" fill="#1d4ed8" />
+                    </svg>
+                </div>
+
+                <div class="header-text">
+                    <h1>AI Smart Complaint System</h1>
+                    <p>เทศบาลตำบลแพรกหา อำเภอควนขนุน จังหวัดพัทลุง</p>
+                </div>
+            </div>
+            <!-- [END] โลโก้และชื่อหน่วยงาน -->
+
+            <!-- [START] เมนูนำทางหลัก 5 ปุ่ม -->
+            <nav class="header-nav" aria-label="เมนูนำทางหลัก">
+                <a href="index.html" class="nav-link-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+                    </svg>
+                    <span>หน้าแรก</span>
+                </a>
+                <a href="complaint.html" class="nav-link-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />
+                    </svg>
+                    <span>แจ้งปัญหา</span>
+                </a>
+                <a href="track.html" class="nav-link-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                    <span>ติดตามสถานะ</span>
+                </a>
+                <a href="admin.html" class="nav-link-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3l7 3v6c0 5-3.2 8.2-7 9.5-3.8-1.3-7-4.5-7-9.5V6z" />
+                        <path d="M9.5 12l1.7 1.7 3.3-3.4" />
+                    </svg>
+                    <span>เจ้าหน้าที่</span>
+                </a>
+                <a href="contact.html" class="nav-link-btn nav-contact-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>ติดต่อสอบถาม</span>
+                </a>
+            </nav>
+            <!-- [END] เมนูนำทางหลัก 5 ปุ่ม -->
+
+        </div>
+    </header>
+    <!-- ==================== [END] HEADER ==================== -->
+
+    <!-- ==================== [START] HOME SECTION / หน้าแรกและเมนูย่อยข้อมูลเทศบาล ==================== -->
+    <section id="home" class="home-scroll-section">
+
+        <!-- [START] พื้นที่โชว์ภาพพื้นหลังเต็มหน้าจอแรก -->
+        <div class="hero-spacer"></div>
+        <!-- [END] พื้นที่โชว์ภาพพื้นหลังเต็มหน้าจอแรก -->
+
+        <!-- [START] กล่องข้อมูลเทศบาลพร้อมเมนูย่อย -->
+        <div class="home-panel" id="municipalInfoPanel">
+            <h2>ข้อมูลเกี่ยวกับเทศบาลตำบลแพรกหา</h2>
+            <p class="subtitle">กดหรือชี้ที่เมนูด้านซ้ายเพื่อเปิดเมนูย่อยและดูรายละเอียดโครงสร้างเทศบาลตำบลแพรกหา</p>
+
+            <!-- [START] แถบเมนูย่อยหลัก (3 ปุ่ม) -->
+            <div class="sub-nav-tabs" role="tablist" aria-label="หมวดข้อมูลหลักของเทศบาล">
+                <button type="button" id="tab-personnel" class="sub-tab-btn active" onclick="switchHomeTab('personnel')">
+                    ข้อมูลบุคลากรทั้งหมด
+                </button>
+                <button type="button" id="tab-news" class="sub-tab-btn" onclick="switchHomeTab('news')">
+                    ข่าวสารเกี่ยวกับเทศบาล
+                </button>
+                <button type="button" id="tab-activities" class="sub-tab-btn" onclick="switchHomeTab('activities')">
+                    กิจกรรม
+                </button>
+            </div>
+            <!-- [END] แถบเมนูย่อยหลัก (3 ปุ่ม) -->
+
+            <!-- ==================== [START] TAB 1: ข้อมูลบุคลากร (เมนูซ้อนตามโครงสร้างเทศบาล) ==================== -->
+            <div id="panel-personnel" class="directory-layout">
+
+                <!-- [START] เมนูต้นไม้ด้านซ้าย + เมนูย่อยเด้งด้านข้าง -->
+                <div class="menu-tree" role="menu" aria-label="เมนูข้อมูลบุคลากร">
+
+                    <div class="tree-item">
+                        <button type="button" id="btn-org" class="tree-btn active" onclick="selectSingleTree('org', this, event)">
+                            <span>โครงสร้างองค์กร</span>
+                            <span class="tree-arrow">›</span>
+                        </button>
+                    </div>
+
+                    <!-- [START] คณะผู้บริหาร (กดแล้วแสดงผังคณะผู้บริหารทันที) -->
+                    <div class="tree-item" id="execTreeItem">
+                        <button type="button" id="btn-exec" class="tree-btn" onclick="selectSingleTree('exec-board', this, event)">
+                            <span>คณะผู้บริหาร</span>
+                            <span class="tree-arrow">›</span>
+                        </button>
+                    </div>
+                    <!-- [END] คณะผู้บริหาร -->
+
+                    <!-- [START] สภาเทศบาล (กดแล้วแสดงข้อมูลสภา ทต. ทันที ไม่มีเมนูย่อยเด้ง) -->
+                    <div class="tree-item" id="councilTreeItem">
+                        <button type="button" id="btn-council" class="tree-btn" onclick="selectSingleTree('council-overview', this, event)">
+                            <span>สภาเทศบาล</span>
+                            <span class="tree-arrow">›</span>
+                        </button>
+                    </div>
+                    <!-- [END] สภาเทศบาล -->
+
+                    <!-- [START] ข้าราชการเทศบาล / สำนักงานและกอง (มีเมนูย่อยเด้งด้านขวา) -->
+                    <div class="tree-item" id="staffTreeItem">
+                        <button type="button" id="btn-staff" class="tree-btn" onclick="toggleFlyout('staffTreeItem', 'dept-heads', this, event)">
+                            <span>ข้าราชการเทศบาล</span>
+                            <span class="tree-arrow">››</span>
+                        </button>
+
+                        <div class="flyout-menu" role="menu" aria-label="สายงานข้าราชการเทศบาลและส่วนราชการ">
+                            <button type="button" class="flyout-btn" onclick="showDirectoryDetail('dept-heads', this, event)">หัวหน้าส่วนราชการ</button>
+                            <button type="button" class="flyout-btn" onclick="showDirectoryDetail('clerk-office', this, event)">สำนักปลัด</button>
+                            <button type="button" class="flyout-btn" onclick="showDirectoryDetail('finance', this, event)">กองคลัง</button>
+                            <button type="button" class="flyout-btn" onclick="showDirectoryDetail('engineering', this, event)">กองช่าง</button>
+                            <button type="button" class="flyout-btn" onclick="showDirectoryDetail('education', this, event)">กองการศึกษา ศาสนาและวัฒนธรรม</button>
+                            <button type="button" class="flyout-btn" onclick="showDirectoryDetail('internal-audit', this, event)">หน่วยตรวจสอบภายใน</button>
+                        </div>
+                    </div>
+                    <!-- [END] ข้าราชการเทศบาล -->
+
+                    <!-- [START] อำนาจหน้าที่ -->
+                    <div class="tree-item" id="dutiesTreeItem">
+                        <button type="button" id="btn-duties" class="tree-btn" onclick="selectSingleTree('duties', this, event)">
+                            <span>อำนาจหน้าที่</span>
+                            <span class="tree-arrow">›</span>
+                        </button>
+                    </div>
+                    <!-- [END] อำนาจหน้าที่ -->
+
+                </div>
+                <!-- [END] เมนูต้นไม้ด้านซ้าย -->
+
+                <!-- [START] กล่องแสดงรายละเอียดหัวข้อที่เลือก -->
+                <div class="detail-box" id="directoryDetailBox"></div>
+                <!-- [END] กล่องแสดงรายละเอียดหัวข้อที่เลือก -->
+
+            </div>
+            <!-- ==================== [END] TAB 1: ข้อมูลบุคลากร ==================== -->
+
+            <!-- ==================== [START] TAB 2: ข่าวสารเกี่ยวกับเทศบาล ==================== -->
+            <div id="panel-news" class="sub-content-grid" style="display: none;">
+                <div class="info-card">
+                    <span class="meta-tag">ข่าวประชาสัมพันธ์</span>
+                    <h3>เปิดช่องทางรับแจ้งปัญหาและติดตามสถานะออนไลน์</h3>
+                    <p><strong>วันที่:</strong> อัปเดตล่าสุด</p>
+                    <p>ประชาชนสามารถแจ้งปัญหาโครงสร้างพื้นฐาน ไฟฟ้า น้ำประปา และสิ่งแวดล้อมได้ตลอด 24 ชั่วโมง</p>
+                </div>
+                <div class="info-card">
+                    <span class="meta-tag">ประกาศราชการ</span>
+                    <h3>การให้บริการประชาชน ณ สำนักงานเทศบาล</h3>
+                    <p><strong>วัน-เวลา:</strong> จันทร์ - ศุกร์ เวลา 08.30 - 16.30 น.</p>
+                    <p>ติดต่อสอบถามข้อมูลเพิ่มเติมได้ที่โทร. 0-7464-3276 หรือเว็บไซต์ www.prakha.go.th</p>
+                </div>
+                <div class="info-card">
+                    <span class="meta-tag">ข่าวสิ่งแวดล้อม</span>
+                    <h3>การจัดการขยะและดูแลความสะอาดในชุมชน</h3>
+                    <p><strong>หมวดหมู่:</strong> สิ่งแวดล้อมและชุมชน</p>
+                    <p>ขอความร่วมมือคัดแยกขยะและแจ้งจุดสะสมขยะหรือท่อระบายน้ำอุดตันผ่านระบบแจ้งปัญหา</p>
+                </div>
+            </div>
+            <!-- ==================== [END] TAB 2: ข่าวสารเกี่ยวกับเทศบาล ==================== -->
+
+            <!-- ==================== [START] TAB 3: กิจกรรม ==================== -->
+            <div id="panel-activities" class="sub-content-grid" style="display: none;">
+                <div class="info-card">
+                    <span class="meta-tag">กิจกรรมชุมชน</span>
+                    <h3>กิจกรรมพัฒนาพื้นที่และปรับปรุงภูมิทัศน์</h3>
+                    <p><strong>พื้นที่:</strong> ตำบลแพรกหา อ.ควนขนุน จ.พัทลุง</p>
+                    <p>ร่วมแรงร่วมใจทำความสะอาดเส้นทาง สาธารณูปโภค และพื้นที่ส่วนกลางในชุมชน</p>
+                </div>
+                <div class="info-card">
+                    <span class="meta-tag">โครงการสาธารณสุข</span>
+                    <h3>กิจกรรมส่งเสริมสุขภาพและดูแลสิ่งแวดล้อม</h3>
+                    <p><strong>หมวดหมู่:</strong> คุณภาพชีวิตประชาชน</p>
+                    <p>รณรงค์ป้องกันโรคและดูแลสุขอนามัยครัวเรือนร่วมกับผู้นำชุมชนและอาสาสมัคร</p>
+                </div>
+                <div class="info-card">
+                    <span class="meta-tag">วันสำคัญและประเพณี</span>
+                    <h3>กิจกรรมอนุรักษ์วัฒนธรรมและประเพณีท้องถิ่น</h3>
+                    <p><strong>หมวดหมู่:</strong> ศิลปวัฒนธรรม</p>
+                    <p>ส่งเสริมเอกลักษณ์และประเพณีอันดีงามของชาวแพรกหาให้คงอยู่สืบไป</p>
+                </div>
+            </div>
+            <!-- ==================== [END] TAB 3: กิจกรรม ==================== -->
+
+        </div>
+        <!-- [END] กล่องข้อมูลเทศบาลพร้อมเมนูย่อย -->
+
+    </section>
+    <!-- ==================== [END] HOME SECTION ==================== -->
+
+    <!-- ==================== [START] SCRIPTS / สคริปต์การทำงาน ==================== -->
+    <script>
+        /* [START] ฟังก์ชันสลับแท็บหลัก (บุคลากร / ข่าวสาร / กิจกรรม) */
+        function switchHomeTab(tabName) {
+            const tabs = {
+                personnel: document.getElementById("tab-personnel"),
+                news: document.getElementById("tab-news"),
+                activities: document.getElementById("tab-activities")
+            };
+            const panels = {
+                personnel: document.getElementById("panel-personnel"),
+                news: document.getElementById("panel-news"),
+                activities: document.getElementById("panel-activities")
+            };
+
+            Object.keys(panels).forEach((key) => {
+                const isActive = key === tabName;
+                if (tabs[key]) tabs[key].classList.toggle("active", isActive);
+                if (panels[key]) panels[key].style.display = isActive ? "grid" : "none";
+            });
+        }
+        /* [END] ฟังก์ชันสลับแท็บหลัก */
+
+        /* [START] แผนผังโครงสร้างเทศบาลตำบลแพรกหา */
+        const orgChartHtml = `
+            <div class="org-chart-wrapper">
+                <div class="org-chart-title">โครงสร้างเทศบาลตำบลแพรกหา</div>
+                <div class="org-top-branches">
+                    <div class="org-col">
+                        <div class="org-node org-node-root">สภา ทต.</div>
+                        <div class="org-arrow-down">↓</div>
+                        <div class="org-node">ประธานสภา ทต.</div>
+                        <div class="org-arrow-down">↓</div>
+                        <div class="org-node">รองประธานสภา ทต.</div>
+                        <div class="org-arrow-down">↓</div>
+                        <div class="org-node">เลขานุการสภา ทต.</div>
+                        <div class="org-arrow-down">↓</div>
+                        <div class="org-node">สมาชิกสภา ทต.</div>
+                    </div>
+
+                    <div class="org-col">
+                        <div class="org-node org-node-root">คณะผู้บริหาร</div>
+                        <div class="org-arrow-down">↓</div>
+                        <div class="org-node">นายกเทศมนตรี</div>
+                        <div class="org-arrow-down">↓</div>
+                        <div class="org-deputy-row">
+                            <div class="org-node">รองนายกเทศมนตรี</div>
+                            <div class="org-node">รองนายกเทศมนตรี</div>
+                        </div>
+                        <div class="org-arrow-down">↓</div>
+                        <div class="org-node">เลขานุการนายก</div>
+                        <div class="org-arrow-down">↓</div>
+                        <div class="org-node">สำนักงาน</div>
+                        <div class="org-arrow-down">↓</div>
+                        <div class="org-node">ปลัดเทศบาล</div>
+                        <div class="org-arrow-down">↓</div>
+
+                        <div class="org-bottom-depts">
+                            <div class="org-dept-item">
+                                <div class="org-arrow-down">↓</div>
+                                <div class="org-node">สำนักปลัดเทศบาล</div>
+                            </div>
+                            <div class="org-dept-item">
+                                <div class="org-arrow-down">↓</div>
+                                <div class="org-node">กองคลัง</div>
+                            </div>
+                            <div class="org-dept-item">
+                                <div class="org-arrow-down">↓</div>
+                                <div class="org-node">กองช่าง</div>
+                            </div>
+                            <div class="org-dept-item">
+                                <div class="org-arrow-down">↓</div>
+                                <div class="org-node">กองการศึกษา</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        /* [END] แผนผังโครงสร้างเทศบาลตำบลแพรกหา */
+
+        /* [START] ฟังก์ชันสร้างการ์ดบุคลากรพร้อมรองรับรูปภาพ */
+        function renderMemberCard(photoSrc, name, role, phone, fallbackText) {
+            const phoneHtml = phone ? `<div class="exec-phone">${phone}</div>` : "";
+            const labelFallback = fallbackText || role;
+            return `
+                <div class="exec-member-card">
+                    <div class="exec-photo-box">
+                        <img
+                            src="${photoSrc}"
+                            alt="${name}"
+                            onload="this.nextElementSibling.style.display='none'"
+                            onerror="this.style.display='none'"
+                        >
+                        <span class="exec-photo-fallback">${labelFallback}</span>
+                    </div>
+                    <div class="exec-name">${name}</div>
+                    <div class="exec-role">${role}</div>
+                    ${phoneHtml}
+                </div>
+            `;
+        }
+
+        const execBoardHtml = `
+            <div class="exec-board-wrap">
+                <div class="exec-board-heading">คณะผู้บริหารเทศบาลตำบลแพรกหา</div>
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/1.jpg",
+                        "นายชาติชาย ศรีหนูสุด",
+                        "นายกเทศมนตรีตำบลแพรกหา",
+                        "โทร.084-7484544"
+                    )}
+                </div>
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/2.jpg",
+                        "นายกฤษณะ ดำหนูอินทร์",
+                        "รองนายกเทศมนตรี คนที่ 1",
+                        "โทร.082-2696651"
+                    )}
+                    ${renderMemberCard(
+                        "images/3.jpg",
+                        "นายฐิติพงษ์ สว่างรัตน์",
+                        "รองนายกเทศมนตรี คนที่ 2",
+                        "โทร.092-8822933"
+                    )}
+                </div>
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/4.jpg",
+                        "นายสมศักดิ์ ชูช่วย",
+                        "เลขานุการนายกเทศมนตรี",
+                        "โทร.081-9693542"
+                    )}
+                    ${renderMemberCard(
+                        "images/5.jpg",
+                        "นายบรรจง รัตนพันธ์",
+                        "ที่ปรึกษานายกเทศมนตรี",
+                        "โทร.096-6321976"
+                    )}
+                </div>
+            </div>
+        `;
+        /* [END] ผังคณะผู้บริหาร */
+
+        /* [START] ข้อมูลและผังสภาเทศบาลตำบลแพรกหา */
+        const councilBoardHtml = `
+            <div class="exec-board-wrap">
+                <div class="exec-board-heading">สภาเทศบาลตำบลแพรกหา</div>
+
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/s1.jpg",
+                        "นายสุทธิศักดิ์ เจ้ยชุม",
+                        "ประธานสภาเทศบาล",
+                        "โทร.064-1791875"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/s2.jpg",
+                        "นางชรินทิพย์ รอดชู",
+                        "รองประธานสภาเทศบาล",
+                        "โทร.061-4261996"
+                    )}
+                    ${renderMemberCard(
+                        "images/s3.jpg",
+                        "นางอนงนาฏ คงจุ้ย",
+                        "เลขานุการสภาเทศบาล",
+                        "โทร.084-9654282"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/s4.jpg",
+                        "นางปรานอม แสงสม",
+                        "สมาชิกสภาเทศบาล เขต 1",
+                        "โทร.080-0838759"
+                    )}
+                    ${renderMemberCard(
+                        "images/s5.jpg",
+                        "นายริน สงรักษ์",
+                        "สมาชิกสภาเทศบาล เขต 1",
+                        "โทร.080-8656298"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/s6.jpg",
+                        "นายนิคม บูรณเวสมิต",
+                        "สมาชิกสภาเทศบาล เขต 1",
+                        "โทร.092-7230998"
+                    )}
+                    ${renderMemberCard(
+                        "images/s3.jpg",
+                        "นางอนงนาฏ คงจุ้ย",
+                        "สมาชิกสภาเทศบาล เขต 1",
+                        "โทร.084-9654282"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/s7.jpg",
+                        "ร.ต.อ.ประชิด ด้วงชู",
+                        "สมาชิกสภาเทศบาล เขต 1",
+                        "โทร.084-1702395"
+                    )}
+                    ${renderMemberCard(
+                        "images/s8.jpg",
+                        "นายชพดล แสงหอย",
+                        "สมาชิกสภาเทศบาล เขต 1",
+                        "โทร.065-3233530"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/s9.jpg",
+                        "นายภิญโญ ทองทวี",
+                        "สมาชิกสภาเทศบาล เขต 2",
+                        "โทร.080-7044796"
+                    )}
+                    ${renderMemberCard(
+                        "images/s10.jpg",
+                        "นายขยาย คงแก้ว",
+                        "สมาชิกสภาเทศบาล เขต 2",
+                        "โทร.096-8010282"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/s11.jpeg",
+                        "นางวิจิตตรา ธรรมเพชร",
+                        "สมาชิกสภาเทศบาล เขต 2",
+                        "โทร.092-4657238"
+                    )}
+                    ${renderMemberCard(
+                        "images/s12.jpg",
+                        "นายสมนึก อินทองแก้ว",
+                        "สมาชิกสภาเทศบาล เขต 2",
+                        "โทร.087-2925596"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/s1.jpg",
+                        "นายสุทธิศักดิ์ เจ้ยชุม",
+                        "สมาชิกสภาเทศบาล เขต 2",
+                        "โทร.064-1791875"
+                    )}
+                    ${renderMemberCard(
+                        "images/s2.jpg",
+                        "นางชรินทิพย์ รอดชู",
+                        "สมาชิกสภาเทศบาล เขต 2",
+                        "โทร.061-4261996"
+                    )}
+                </div>
+            </div>
+        `;
+        /* [END] ข้อมูลและผังสภาเทศบาลตำบลแพรกหา */
+
+        /* [START] ข้อมูลและผังหัวหน้าส่วนราชการเทศบาลตำบลแพรกหา */
+        const deptHeadsBoardHtml = `
+            <div class="exec-board-wrap">
+                <div class="exec-board-heading">หัวหน้าส่วนราชการ</div>
+
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/p1.jpg",
+                        "นายทศพร กฤตยานวัช",
+                        "ปลัดเทศบาล",
+                        "โทร.084-8603992"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/p2.jpg",
+                        "นางปรีดาวรรณ รักษ์แก้ว",
+                        "หัวหน้าสำนักปลัดเทศบาล",
+                        "โทร.091-7437311"
+                    )}
+                    ${renderMemberCard(
+                        "images/h3.jpg",
+                        "ว่าง",
+                        "ผู้อำนวยการกองคลัง",
+                        "โทร.",
+                        "รอการบันทึก"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/p3.jpg",
+                        "นายพงศ์ธร ละอองแก้ว",
+                        "ผู้อำนวยการกองช่าง",
+                        "โทร.081-9311568"
+                    )}
+                    ${renderMemberCard(
+                        "images/p4.gif",
+                        "นางกิตติมา รองเทพ",
+                        "ผู้อำนวยการกองการศึกษา",
+                        "โทร.089-9743834"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/p5.jpg",
+                        "นางสาวชุติวรรณ เพชรรักษ์",
+                        "นักวิชาการตรวจสอบภายในชำนาญการ",
+                        "โทร.081-9584937"
+                    )}
+                </div>
+            </div>
+        `;
+        /* [END] ข้อมูลและผังหัวหน้าส่วนราชการเทศบาลตำบลแพรกหา */
+
+        /* [START] ข้อมูลและผังบุคลากรสำนักปลัดเทศบาลตำบลแพรกหา */
+        const clerkOfficeBoardHtml = `
+            <div class="exec-board-wrap">
+                <div class="exec-board-heading">สำนักปลัด</div>
+
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/c1.jpg",
+                        "นางปรีดาวรรณ รักษ์แก้ว",
+                        "หัวหน้าสำนักปลัดเทศบาล",
+                        "โทร.091-7437311"
+                    )}
+                </div>
+
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/c2.jpg",
+                        "นางสาวชุลี ทองโอ",
+                        "หัวหน้าฝ่ายอำนวยการ",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/c3.jpg",
+                        "นายสุริยันต์ ตาแก้ว",
+                        "นิติกร",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/c4.jpg",
+                        "นางโสภพรรณ ใจดี",
+                        "นักวิเคราะห์นโยบายและแผน",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/c5.jpg",
+                        "นางปุญญิสา เกื้อสุข",
+                        "นักจัดการงานทั่วไป",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/c6.jpg",
+                        "นางสาวอารยา จันทร์เพชร",
+                        "นักพัฒนาชุมชน",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/c7.jpg",
+                        "นางสาวสุธาสินี แก้วขุนทอง",
+                        "เจ้าพนักงานธุรการ",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/c8.jpg",
+                        "นางสาวพิมพวรรณ หนูแจ่ม",
+                        "นักทรัพยากรบุคคล",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/c9.jpg",
+                        "นางนันทิยา หนูเปีย",
+                        "นักวิชาการสาธารณสุขปฏิบัติการ",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/c10.jpg",
+                        "นางรจนา ยอดราช",
+                        "ผู้ช่วยเจ้าพนักงานธุรการ",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/c11.jpg",
+                        "นางสาวศิรัญญา กัตตันนทกร",
+                        "ผู้ช่วยเจ้าพนักงานธุรการ",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/c12.jpg",
+                        "ว่าง",
+                        "ผู้ช่วยเจ้าพนักงานพัฒนาชุมชน",
+                        "",
+                        "รอการบันทึก"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/c13.jpg",
+                        "นายจเร ด้วงทอง",
+                        "ภารโรง",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/c14.jpg",
+                        "นายจิรพงษ์ สงรักษ์",
+                        "คนงาน",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/c15.jpg",
+                        "นางสาวสิริมาดา กั้งเตี้ย",
+                        "คนงาน",
+                        ""
+                    )}
+                </div>
+            </div>
+        `;
+        /* [END] ข้อมูลและผังบุคลากรสำนักปลัดเทศบาลตำบลแพรกหา */
+
+        /* [START] ข้อมูลและผังบุคลากรกองคลังเทศบาลตำบลแพรกหา */
+        const financeBoardHtml = `
+            <div class="exec-board-wrap">
+                <div class="exec-board-heading">กองคลัง</div>
+
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/f1.jpg",
+                        "ว่าง",
+                        "ผู้อำนวยการกองคลัง",
+                        "",
+                        "รอการบันทึก"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/f2.png",
+                        "นางสาวพรทิพ นุ่นปาน",
+                        "นักวิชาการเงินและบัญชี",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/f3.jpg",
+                        "นางสาวเกวริ เรืองพุทธ",
+                        "เจ้าพนักงานการเงินและบัญชี",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/f4.jpg",
+                        "นางปราณี ทองร่วง",
+                        "เจ้าพนักงานการเงินและบัญชี",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/f5.jpg",
+                        "นางลักขณา คงชุ่ม",
+                        "เจ้าพนักงานจัดเก็บรายได้",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/f6.jpg",
+                        "นางสาวธิญาภรณ์ อินบัว",
+                        "เจ้าพนักงานพัสดุ",
+                        ""
+                    )}
+                </div>
+            </div>
+        `;
+        /* [END] ข้อมูลและผังบุคลากรกองคลังเทศบาลตำบลแพรกหา */
+
+        /* [START] ข้อมูลและผังบุคลากรกองช่างเทศบาลตำบลแพรกหา */
+        const engineeringBoardHtml = `
+            <div class="exec-board-wrap">
+                <div class="exec-board-heading">กองช่าง</div>
+
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/p3.jpg",
+                        "นายพงศ์ธร ละอองแก้ว",
+                        "ผู้อำนวยการกองช่าง",
+                        "โทร.081-9311568"
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/e1.jpg",
+                        "นางสาวเฉลิมขวัญ ทองขุนดำ",
+                        "วิศวกรโยธา",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/e2.jpg",
+                        "นางสาวปุรินทรา จันทร์แดง",
+                        "นายช่างโยธา",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/e3.jpg",
+                        "-ว่าง-",
+                        "เจ้าพนักงานประปา",
+                        "",
+                        "รอการบันทึก"
+                    )}
+                    ${renderMemberCard(
+                        "images/e5.png",
+                        "นายวีระ รอดหนู",
+                        "ผู้ช่วยช่างไฟฟ้า",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/e6.png",
+                        "นายธีรวุฒิ สงคง",
+                        "คนงาน",
+                        ""
+                    )}
+                </div>
+            </div>
+        `;
+        /* [END] ข้อมูลและผังบุคลากรกองช่างเทศบาลตำบลแพรกหา */
+
+        /* [START] ข้อมูลและผังบุคลากรกองการศึกษาเทศบาลตำบลแพรกหา */
+        const educationBoardHtml = `
+            <div class="exec-board-wrap">
+                <div class="exec-board-heading">กองการศึกษา</div>
+
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/p4.gif",
+                        "นางกิตติมา รองเทพ",
+                        "ผู้อำนวยการกองการศึกษา",
+                        "โทร.089-9743834"
+                    )}
+                </div>
+
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/ed2.jpg",
+                        "นางจิตรา สุกทอง",
+                        "นักวิชาการศึกษา",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/ed3.jpg",
+                        "นางอรวรรณ จันทร์รัตน์",
+                        "ครู",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/ed4.jpg",
+                        "นางสาวบุญเสริม จิตรดวง",
+                        "ครู",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/ed5.jpg",
+                        "นางฉลวย เรืองแดง",
+                        "ครู",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/ed6.jpg",
+                        "นางเสาวลักษณ์ รอดมาก",
+                        "ผู้ดูแลเด็ก",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/ed7.jpg",
+                        "นางสุมาพร พรหมอักษร",
+                        "ผู้ดูแลเด็ก",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/ed8.jpg",
+                        "นางสาวสิริจิต อนุสุนัย",
+                        "ผู้ดูแลเด็ก",
+                        ""
+                    )}
+                </div>
+
+                <div class="exec-pair-row">
+                    ${renderMemberCard(
+                        "images/ed9.jpg",
+                        "นางสาวอุุมารินทร์ ดาโสภา",
+                        "ผู้ช่วยเจ้าพนักงานธุรการ",
+                        ""
+                    )}
+                    ${renderMemberCard(
+                        "images/ed10.jfif",
+                        "นางสาวจุฑารัตน์ เรืองพุทธ",
+                        "คนงาน",
+                        ""
+                    )}
+                </div>
+            </div>
+        `;
+        /* [END] ข้อมูลและผังบุคลากรกองการศึกษาเทศบาลตำบลแพรกหา */
+
+        /* [START] ข้อมูลและผังบุคลากรหน่วยตรวจสอบภายในเทศบาลตำบลแพรกหา */
+        const internalAuditBoardHtml = `
+            <div class="exec-board-wrap">
+                <div class="exec-board-heading">หน่วยตรวจสอบภายใน</div>
+
+                <div class="exec-top-row">
+                    ${renderMemberCard(
+                        "images/p5.jpg",
+                        "นางสาวชุติวรรณ เพชรรักษ์",
+                        "นักวิชาการตรวจสอบภายในชำนาญการ",
+                        "โทร.081-9584937"
+                    )}
+                </div>
+            </div>
+        `;
+        /* [END] ข้อมูลและผังบุคลากรหน่วยตรวจสอบภายในเทศบาลตำบลแพรกหา */
+
+        /* [START] ข้อมูลภารกิจและอำนาจหน้าที่ตามกฎหมายของเทศบาลตำบลแพรกหา */
+        const dutiesHtml = `
+            <div class="exec-board-wrap" style="text-align: left;">
+                <div class="exec-board-heading" style="text-align: center;">ภารกิจ อำนาจหน้าที่ตามกฎหมายของเทศบาลตำบลแพรกหา</div>
+                <p style="margin: 0 0 18px; color: #334155; line-height: 1.75;">
+                    อำนาจหน้าที่ตามพระราชบัญญัติเทศบาล พ.ศ. 2496 (และแก้ไขเพิ่มเติม ฉบับที่ 14 พ.ศ. 2562) และพระราชบัญญัติกำหนดแผนและขั้นตอนการกระจายอำนาจให้แก่องค์กรปกครองส่วนท้องถิ่น พ.ศ. 2542 ดังนี้
+                </p>
+
+                <div class="info-card" style="margin-bottom: 16px;">
+                    <span class="meta-tag">หมวดที่ 1</span>
+                    <h3>1. อำนาจหน้าที่ตามมาตรา 50 แห่งพระราชบัญญัติเทศบาล พ.ศ. 2496 (แก้ไขเพิ่มเติม ฉบับที่ 14 พ.ศ. 2562)</h3>
+                    <ol style="margin: 8px 0 0; padding-left: 22px; line-height: 1.8; font-size: 14.5px; color: #1e293b;">
+                        <li>รักษาความสงบเรียบร้อยของประชาชน</li>
+                        <li>ให้มีและบำรุงทางบกและทางน้ำ</li>
+                        <li>รักษาความสะอาดของถนน หรือทางเดินและที่สาธารณะ รวมทั้งการกำจัดมูลฝอยและสิ่งปฏิกูล</li>
+                        <li>ป้องกันและระงับโรคติดต่อ</li>
+                        <li>ให้มีเครื่องใช้ในการดับเพลิง</li>
+                        <li>จัดการ ส่งเสริมและสนับสนุนการจัดการศึกษา ศาสนา และการฝึกอบรมให้แก่ประชาชน รวมทั้งการจัดการหรือสนับสนุนการดูแลและพัฒนาเด็กเล็ก</li>
+                        <li>ส่งเสริมการพัฒนาสตรี เด็ก เยาวชน ผู้สูงอายุ และผู้พิการ</li>
+                        <li>บำรุงศิลปะ จารีตประเพณี ภูมิปัญญาท้องถิ่นและวัฒนธรรมอันดีของท้องถิ่น</li>
+                        <li>หน้าที่อื่นตามกฎหมายบัญญัติให้เป็นหน้าที่ของเทศบาล</li>
+                    </ol>
+                </div>
+
+                <div class="info-card" style="margin-bottom: 16px;">
+                    <span class="meta-tag">หมวดที่ 2</span>
+                    <h3>2. อำนาจหน้าที่ตามมาตรา 51 แห่งพระราชบัญญัติเทศบาล พ.ศ. 2496 (แก้ไขเพิ่มเติม ฉบับที่ 14 พ.ศ. 2562)</h3>
+                    <p style="margin: 4px 0 8px; font-size: 14px; color: #475569;">อำนาจหน้าที่ที่เทศบาลตำบลแพรกหาอาจจัดกิจกรรมใด ๆ ในเขตเทศบาล ได้แก่</p>
+                    <ol style="margin: 8px 0 0; padding-left: 22px; line-height: 1.8; font-size: 14.5px; color: #1e293b;">
+                        <li>ให้มีน้ำสะอาดหรือการประปา</li>
+                        <li>ให้มีโรงฆ่าสัตว์</li>
+                        <li>ให้มีตลาด ท่าเทียบเรือและท่าข้าม</li>
+                        <li>ให้มีสุสานและฌาปนสถาน</li>
+                        <li>บำรุงและส่งเสริมการทำมาหากินของราษฎร</li>
+                        <li>ให้มีและบำรุงสถานที่ทำการพิทักษ์รักษาคนเจ็บไข้</li>
+                        <li>ให้มีและบำรุงการไฟฟ้าหรือแสงสว่างโดยวิธีอื่น</li>
+                        <li>ให้มีและบำรุงทางระบายน้ำ</li>
+                        <li>เทศพาณิชย์</li>
+                    </ol>
+                </div>
+
+                <div class="info-card">
+                    <span class="meta-tag">หมวดที่ 3</span>
+                    <h3>3. หน้าที่ตาม พ.ร.บ. กำหนดแผนและขั้นตอนการกระจายอำนาจให้แก่องค์กรปกครองส่วนท้องถิ่น พ.ศ. 2542 มาตรา 16</h3>
+                    <p style="margin: 4px 0 8px; font-size: 14px; color: #475569;">เทศบาลมีอำนาจและหน้าที่ในการจัดระบบบริการสาธารณะเพื่อประโยชน์ของประชาชนในท้องถิ่นของตนเอง ดังนี้</p>
+                    <ol style="margin: 8px 0 0; padding-left: 22px; line-height: 1.8; font-size: 14.5px; color: #1e293b;">
+                        <li>การจัดทำแผนพัฒนาท้องถิ่นของตนเอง</li>
+                        <li>การจัดให้มีและบำรุงรักษาทางบก ทางน้ำและทางระบายน้ำ</li>
+                        <li>การจัดให้มีและควบคุมตลาด ท่าเทียบเรือ ท่าข้าม และที่จอดรถ</li>
+                        <li>การสาธารณูปโภค และการก่อสร้างอื่น ๆ</li>
+                        <li>การสาธารณูปการ</li>
+                        <li>การส่งเสริม การฝึก และประกอบอาชีพ</li>
+                        <li>การพาณิชย์ และการส่งเสริมการลงทุน</li>
+                        <li>การส่งเสริมการท่องเที่ยว</li>
+                        <li>การจัดการศึกษา</li>
+                        <li>การสังคมสงเคราะห์ และการพัฒนาคุณภาพชีวิตเด็ก สตรี คนชรา และผู้ด้อยโอกาส</li>
+                        <li>การบำรุงรักษาศิลปะ จารีตประเพณี ภูมิปัญญาท้องถิ่นและวัฒนธรรมอันดีของท้องถิ่น</li>
+                        <li>การปรับปรุงแหล่งชุมชนแออัดและการจัดการเกี่ยวกับที่อยู่อาศัย</li>
+                        <li>การจัดให้มีและบำรุงรักษาสถานที่พักผ่อนหย่อนใจ</li>
+                        <li>การส่งเสริมกีฬา</li>
+                        <li>การส่งเสริมประชาธิปไตย ความเสมอภาค และสิทธิเสรีภาพของประชาชน</li>
+                        <li>ส่งเสริมการมีส่วนร่วมของราษฎรในการพัฒนาท้องถิ่น</li>
+                        <li>การรักษาความสะอาดและความเป็นระเบียบเรียบร้อยของบ้านเมือง</li>
+                        <li>การกำจัดขยะมูลฝอย สิ่งปฏิกูล และน้ำเสีย</li>
+                        <li>การสาธารณสุข การอนามัยครอบครัว และการรักษาพยาบาล</li>
+                        <li>การจัดให้มีและควบคุมสุสานและฌาปนสถาน</li>
+                        <li>การควบคุมการเลี้ยงสัตว์</li>
+                        <li>การจัดให้มีและควบคุมการเลี้ยงสัตว์</li>
+                        <li>การรักษาความปลอดภัย ความเป็นระเบียบเรียบร้อย และการอนามัย โรงมหรสพและสาธารณะอื่น ๆ</li>
+                        <li>การจัดการ การบำรุงรักษา และการใช้ประโยชน์จากป่าไม้ ที่ดิน ทรัพยากรธรรมชาติและสิ่งแวดล้อม</li>
+                        <li>การผังเมือง</li>
+                        <li>การขนส่งและการวิศวกรรมจราจร</li>
+                        <li>การดูแลรักษาที่สาธารณะ</li>
+                        <li>การควบคุมอาคาร</li>
+                        <li>การป้องกันและบรรเทาสาธารณภัย</li>
+                        <li>การรักษาความสงบเรียบร้อย การส่งเสริมและสนับสนุนการป้องกันและรักษาความปลอดภัยในชีวิตและทรัพย์สิน</li>
+                        <li>กิจการอื่นใดที่เป็นประโยชน์ของประชาชนในท้องถิ่นตามที่คณะกรรมการประกาศกำหนด</li>
+                    </ol>
+                </div>
+            </div>
+        `;
+        /* [END] ข้อมูลภารกิจและอำนาจหน้าที่ตามกฎหมายของเทศบาลตำบลแพรกหา */
+
+        /* [START] คลังข้อมูลรายละเอียดแต่ละหัวข้อ */
+        const directoryData = {
+            "org": {
+                category: "โครงสร้างเทศบาลแพรกหา",
+                title: "โครงสร้างองค์กรเทศบาลตำบลแพรกหา",
+                unit: "เทศบาลตำบลแพรกหา อ.ควนขนุน จ.พัทลุง",
+                description: "แผนผังแสดงสายการบังคับบัญชาและโครงสร้างหน่วยงานของเทศบาลตำบลแพรกหา",
+                extraHtml: orgChartHtml
+            },
+            "exec-board": {
+                category: "คณะผู้บริหาร",
+                title: "คณะผู้บริหารเทศบาลตำบลแพรกหา",
+                unit: "คณะผู้บริหารเทศบาลตำบลแพรกหา",
+                description: "รายชื่อและตำแหน่งคณะผู้บริหารเทศบาลตำบลแพรกหา",
+                extraHtml: execBoardHtml
+            },
+            "council-overview": {
+                category: "สภาเทศบาล",
+                title: "สภาเทศบาลตำบลแพรกหา",
+                unit: "สภาเทศบาลตำบลแพรกหา อ.ควนขนุน จ.พัทลุง",
+                description: "รายชื่อประธานสภา รองประธานสภา เลขานุการสภา และสมาชิกสภาเทศบาลตำบลแพรกหา",
+                extraHtml: councilBoardHtml
+            },
+            "dept-heads": {
+                category: "ข้าราชการเทศบาล",
+                title: "หัวหน้าส่วนราชการ",
+                unit: "สำนักงานปลัดและส่วนราชการเทศบาลตำบลแพรกหา",
+                description: "รายชื่อปลัดเทศบาลและหัวหน้าส่วนราชการประจำสำนักและกองต่าง ๆ",
+                extraHtml: deptHeadsBoardHtml
+            },
+            "clerk-office": {
+                category: "ข้าราชการเทศบาล",
+                title: "สำนักปลัดเทศบาล",
+                unit: "สำนักปลัดเทศบาลตำบลแพรกหา",
+                description: "บุคลากรและสายงานรับผิดชอบด้านบริหารทั่วไป นโยบายและแผน พัฒนาชุมชน สาธารณสุข และสวัสดิการสังคม",
+                extraHtml: clerkOfficeBoardHtml
+            },
+            "finance": {
+                category: "ข้าราชการเทศบาล",
+                title: "กองคลัง",
+                unit: "กองคลัง เทศบาลตำบลแพรกหา",
+                description: "บุคลากรและสายงานรับผิดชอบด้านการเงิน บัญชี จัดเก็บรายได้ และพัสดุ",
+                extraHtml: financeBoardHtml
+            },
+            "engineering": {
+                category: "ข้าราชการเทศบาล",
+                title: "กองช่าง",
+                unit: "กองช่าง เทศบาลตำบลแพรกหา",
+                description: "รับผิดชอบด้านการสำรวจ ออกแบบ ก่อสร้าง บำรุงรักษาถนน ท่อระบายน้ำ ไฟฟ้าสาธารณะ และอาคารสถานที่",
+                extraHtml: engineeringBoardHtml
+            },
+            "education": {
+                category: "ข้าราชการเทศบาล",
+                title: "กองการศึกษา ศาสนาและวัฒนธรรม",
+                unit: "กองการศึกษา ศาสนาและวัฒนธรรม เทศบาลตำบลแพรกหา",
+                description: "รับผิดชอบด้านการจัดการศึกษา ศูนย์พัฒนาเด็กเล็ก กีฬา นันทนาการ และทำนุบำรุงศิลปวัฒนธรรมประเพณีท้องถิ่น",
+                extraHtml: educationBoardHtml
+            },
+            "internal-audit": {
+                category: "ข้าราชการเทศบาล",
+                title: "หน่วยตรวจสอบภายใน",
+                unit: "หน่วยตรวจสอบภายใน เทศบาลตำบลแพรกหา",
+                description: "รับผิดชอบด้านการตรวจสอบภายใน การประเมินระบบควบคุมภายใน และการติดตามผลการดำเนินงานตามระเบียบที่เกี่ยวข้อง",
+                extraHtml: internalAuditBoardHtml
+            },
+            "duties": {
+                category: "ภารกิจและกฎหมาย",
+                title: "ภารกิจ อำนาจหน้าที่ตามกฎหมายของเทศบาลตำบลแพรกหา",
+                unit: "เทศบาลตำบลแพรกหา อ.ควนขนุน จ.พัทลุง",
+                description: "อำนาจหน้าที่ตาม พ.ร.บ. เทศบาล พ.ศ. 2496 (แก้ไขเพิ่มเติม ฉบับที่ 14 พ.ศ. 2562) และ พ.ร.บ. กำหนดแผนและขั้นตอนการกระจายอำนาจฯ พ.ศ. 2542",
+                extraHtml: dutiesHtml
+            }
+        };
+        /* [END] คลังข้อมูลรายละเอียดแต่ละหัวข้อ */
+
+        function clearActiveMenus() {
+            document.querySelectorAll(".tree-btn, .flyout-btn").forEach((el) => el.classList.remove("active"));
+        }
+
+        function closeAllFlyouts() {
+            document.querySelectorAll(".tree-item.open").forEach((el) => el.classList.remove("open"));
+        }
+
+        function renderDetailBox(key) {
+            const box = document.getElementById("directoryDetailBox");
+            const item = directoryData[key] || directoryData["org"];
+            if (!box || !item) return;
+
+            box.innerHTML = `
+                <span class="meta-tag" style="display:inline-block;font-size:12px;font-weight:600;color:#1d4ed8;background:#e0f2fe;padding:2px 10px;border-radius:999px;margin-bottom:8px;">${item.category}</span>
+                <h3>${item.title}</h3>
+                <p><strong>หน่วยงาน / สายงาน:</strong> ${item.unit}</p>
+                <p><strong>รายละเอียด:</strong> ${item.description}</p>
+                ${item.extraHtml || ""}
+            `;
+        }
+
+        function selectSingleTree(key, btnEl, event) {
+            if (event) event.stopPropagation();
+            clearActiveMenus();
+            closeAllFlyouts();
+            if (btnEl) btnEl.classList.add("active");
+            renderDetailBox(key);
+        }
+
+        function toggleFlyout(treeItemId, defaultKey, btnEl, event) {
+            if (event) event.stopPropagation();
+            const targetItem = document.getElementById(treeItemId);
+            const wasOpen = targetItem && targetItem.classList.contains("open");
+            clearActiveMenus();
+            closeAllFlyouts();
+            if (targetItem && !wasOpen) {
+                targetItem.classList.add("open");
+            }
+            if (btnEl) btnEl.classList.add("active");
+            renderDetailBox(defaultKey);
+        }
+
+        function showDirectoryDetail(key, btnEl, event) {
+            if (event) event.stopPropagation();
+            clearActiveMenus();
+            if (btnEl) {
+                btnEl.classList.add("active");
+                const parentTree = btnEl.closest(".tree-item");
+                if (parentTree) {
+                    const parentBtn = parentTree.querySelector(".tree-btn");
+                    if (parentBtn) parentBtn.classList.add("active");
+                }
+            }
+            renderDetailBox(key);
+        }
+
+        document.addEventListener("click", function () {
+            closeAllFlyouts();
+        });
+
+        /* [START] แสดงค่าเริ่มต้นเมื่อเปิดหน้าแรก */
+        renderDetailBox("org");
+        /* [END] แสดงค่าเริ่มต้นเมื่อเปิดหน้าแรก */
+    </script>
+    <!-- ==================== [END] SCRIPTS ==================== -->
+
+</body>
+</html>

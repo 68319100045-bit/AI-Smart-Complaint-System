@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เจ้าหน้าที่ - AI Smart Complaint System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="header-brand">
+                <div class="logo-circle" title="เทศบาลตำบลแพรกหา">
+                    <img
+                        src="images/logo.jpg"
+                        alt="โลโก้เทศบาลตำบลแพรกหา"
+                        onload="this.nextElementSibling.style.display='none'"
+                        onerror="this.style.display='none'"
+                    >
+                    <svg viewBox="0 0 100 100" aria-label="ตราสัญลักษณ์เทศบาลตำบลแพรกหา">
+                        <circle cx="50" cy="50" r="45" fill="#1e3a8a" stroke="#fbbf24" stroke-width="4" />
+                        <path d="M50 22 L66 35 L60 66 L40 66 L34 35 Z" fill="#fef08a" stroke="#b45309" stroke-width="2" />
+                        <path d="M26 70 Q50 58 74 70" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" />
+                        <path d="M30 77 Q50 67 70 77" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="50" cy="44" r="7" fill="#1d4ed8" />
+                    </svg>
+                </div>
+
+                <div class="header-text">
+                    <h1>AI Smart Complaint System</h1>
+                    <p>เทศบาลตำบลแพรกหา อำเภอควนขนุน จังหวัดพัทลุง</p>
+                </div>
+            </div>
+
+            <nav class="header-nav" aria-label="เมนูนำทางหลัก">
+                <a href="index.html" class="nav-link-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+                    </svg>
+                    <span>หน้าแรก</span>
+                </a>
+                <a href="complaint.html" class="nav-link-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />
+                    </svg>
+                    <span>แจ้งปัญหา</span>
+                </a>
+                <a href="track.html" class="nav-link-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="M21 21l-4.35-4.35" />
+                    </svg>
+                    <span>ติดตามสถานะ</span>
+                </a>
+                <a href="admin.html" class="nav-link-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3l7 3v6c0 5-3.2 8.2-7 9.5-3.8-1.3-7-4.5-7-9.5V6z" />
+                        <path d="M9.5 12l1.7 1.7 3.3-3.4" />
+                    </svg>
+                    <span>เจ้าหน้าที่</span>
+                </a>
+                <a href="contact.html" class="nav-link-btn nav-contact-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>ติดต่อสอบถาม</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container" id="staffLoginSection">
+        <h2>เข้าสู่ระบบสำหรับเจ้าหน้าที่</h2>
+        <p class="subtitle">เทศบาลตำบลแพรกหา</p>
+
+        <input type="text" id="staffUser" placeholder="ชื่อผู้ใช้งานเจ้าหน้าที่ (เช่น admin)">
+        <input type="password" id="staffPass" placeholder="รหัสผ่าน">
+        <button type="button" onclick="loginStaff()">เข้าสู่ระบบ</button>
+        <a href="index.html" class="nav-link-btn" style="background: #64748b; border-radius: 10px; padding: 11px 20px; margin-top: 12px;">กลับหน้าหลัก</a>
+
+        <p id="staffLoginError" style="color: #b91c1c; margin-top: 12px;"></p>
+    </div>
+
+    <div class="container" id="staffDashboard" style="display:none; max-width: 820px;">
+        <h2>ระบบจัดการเรื่องร้องเรียน (เจ้าหน้าที่)</h2>
+        <p class="subtitle">ดูรายการเรื่องร้องเรียนทั้งหมดและอัปเดตสถานะการดำเนินงาน</p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 16px;">
+            <select id="filterStatus" onchange="loadStaffComplaints()" style="width: auto; min-width: 170px;">
+                <option value="ALL">ทุกสถานะ</option>
+                <option value="รับเรื่องแล้ว">รับเรื่องแล้ว</option>
+                <option value="กำลังตรวจสอบ">กำลังตรวจสอบ</option>
+                <option value="กำลังดำเนินการ">กำลังดำเนินการ</option>
+                <option value="ดำเนินการเสร็จสิ้น">ดำเนินการเสร็จสิ้น</option>
+            </select>
+
+            <select id="filterCategory" onchange="loadStaffComplaints()" style="width: auto; min-width: 180px;">
+                <option value="ALL">ทุกประเภทปัญหา</option>
+                <option value="ถนนชำรุด">ถนนชำรุด</option>
+                <option value="ไฟฟ้าส่องสว่าง">ไฟฟ้าส่องสว่าง</option>
+                <option value="น้ำประปา">น้ำประปา</option>
+                <option value="ขยะและสิ่งแวดล้อม">ขยะและสิ่งแวดล้อม</option>
+                <option value="ท่อระบายน้ำ">ท่อระบายน้ำ</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+            </select>
+
+            <button type="button" onclick="loadStaffComplaints()" style="margin-top: 0;">รีเฟรชรายการ</button>
+            <button type="button" onclick="logoutStaff()" class="back-button" style="margin-top: 0;">ออกจากระบบ</button>
+        </div>
+
+        <div id="staffSummary" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 18px; text-align: center;"></div>
+
+        <div id="staffComplaintList" style="text-align: left;"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
