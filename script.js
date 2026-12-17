@@ -1,5 +1,5 @@
 const STORAGE_KEY = "prakha_smart_complaints_v1";
-const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw_HzFDcCNwj10Z2EIJfjuTNMKpUI2Iodz2sEbz2fExtiACIOCg-8paR6rqLW3cCT72/exec";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz8rJ-Trj29gFa2-yzhOwF5Mf5BnNCQvukJFZ0kyPSA3I25bTQnjwYr2cvSmQCtixmv/exec";
 
 let isStaffLoggedIn = false;
 let isAlertSoundEnabled = true;
@@ -37,12 +37,14 @@ function findFirstElement(ids) {
 }
 
 function escapeHtml(value) {
+    const quotEntity = "&" + "quot;";
+    const aposEntity = "&" + "#39;";
     return String(value ?? "")
-        .split("&").join("&amp;")
-        .split("<").join("&lt;")
-        .split(">").join("&gt;")
-        .split(String.fromCharCode(34)).join("&quot;")
-        .split(String.fromCharCode(39)).join("&#39;");
+        .split("&").join("&")
+        .split("<").join("<")
+        .split(">").join(">")
+        .split(String.fromCharCode(34)).join(quotEntity)
+        .split(String.fromCharCode(39)).join(aposEntity);
 }
 
 function getLocalComplaints() {
@@ -410,13 +412,14 @@ async function fetchComplaintsList() {
     if (hasValidWebAppUrl()) {
         const response = await fetch(WEB_APP_URL);
         if (!response.ok) {
-            throw new Error("ดึงข้อมูลจาก Google Sheet ไม่สำเร็จ");
+            throw new Error(`HTTP ${response.status} ดึงข้อมูลจาก Google Sheet ไม่สำเร็จ`);
         }
         const data = await response.json();
-        if (Array.isArray(data)) {
-            saveLocalComplaints(data);
-            return data;
+        if (!Array.isArray(data)) {
+            throw new Error("ข้อมูลที่ส่งกลับไม่ใช่รายการ (อาจติดสิทธิ์การเข้าถึงหรือรูปแบบ JSON)");
         }
+        saveLocalComplaints(data);
+        return data;
     }
     return getLocalComplaints();
 }
@@ -460,7 +463,7 @@ async function trackComplaint() {
             </div>
         `).join("");
     } catch (err) {
-        resultDiv.innerHTML = "<p>เกิดข้อผิดพลาดในการดึงข้อมูลสถานะ</p>";
+        resultDiv.innerHTML = `<p style="color:#b91c1c;">เกิดข้อผิดพลาดในการดึงข้อมูลสถานะ: ${escapeHtml(err.message || err)}</p>`;
     }
 }
 
@@ -573,7 +576,8 @@ async function loadStaffComplaints() {
             }
         });
     } catch (err) {
-        listDiv.innerHTML = "<p>เกิดข้อผิดพลาดในการโหลดรายการร้องเรียน</p>";
+        console.error("loadStaffComplaints error:", err);
+        listDiv.innerHTML = `<p style="color:#b91c1c;">เกิดข้อผิดพลาดในการโหลดรายการร้องเรียน: ${escapeHtml(err.message || err)}</p>`;
     }
 }
 
