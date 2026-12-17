@@ -1,12 +1,15 @@
 /* ==================== [START] FONT & BASE / ฟอนต์และโครงสร้างพื้นฐาน ==================== */
 @import url("https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap");
 
-* {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -16,6 +19,7 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
     background-color: #dbeafe;
     background-image:
         linear-gradient(
@@ -30,6 +34,11 @@ body {
     background-position: center top;
     background-attachment: scroll;
     background-repeat: no-repeat;
+}
+
+img,
+svg {
+    max-width: 100%;
 }
 /* ==================== [END] FONT & BASE ==================== */
 
@@ -60,6 +69,7 @@ header {
     display: flex;
     align-items: center;
     gap: 18px;
+    min-width: 0;
 }
 
 .logo-circle {
@@ -83,6 +93,10 @@ header {
     height: 100%;
     object-fit: cover;
     display: block;
+}
+
+.header-text {
+    min-width: 0;
 }
 
 .header-text h1 {
@@ -115,7 +129,8 @@ header {
     gap: 6px;
     text-decoration: none;
     margin-top: 0;
-    padding: 8px 14px;
+    padding: 9px 15px;
+    min-height: 40px;
     font-size: 14px;
     font-weight: 600;
     line-height: 1.2;
@@ -160,6 +175,7 @@ header {
 
 .home-panel {
     max-width: 1080px;
+    width: calc(100% - 32px);
     margin: 24px auto 56px;
     background: rgba(255, 255, 255, 0.98);
     padding: 40px 36px;
@@ -189,6 +205,7 @@ header {
 .sub-tab-btn {
     margin-top: 0;
     padding: 10px 20px;
+    min-height: 42px;
     font-size: 15px;
     font-weight: 600;
     border-radius: 999px;
@@ -214,7 +231,7 @@ header {
 
 .sub-content-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 20px;
     text-align: left;
 }
@@ -252,7 +269,7 @@ header {
 }
 /* ==================== [END] HOME SUB-TABS ==================== */
 
-/* ==================== [START] NESTED SUBMENU / เมนูย่อยซ้อนแบบในภาพตัวอย่าง ==================== */
+/* ==================== [START] NESTED SUBMENU / เมนูย่อยซ้อน ==================== */
 .directory-layout {
     display: grid;
     grid-template-columns: minmax(230px, 270px) 1fr;
@@ -280,6 +297,7 @@ header {
 
 .tree-btn {
     width: 100%;
+    min-height: 44px;
     margin-top: 0;
     padding: 11px 14px;
     font-size: 14.5px;
@@ -294,7 +312,6 @@ header {
     justify-content: space-between;
     gap: 8px;
     text-align: left;
-    white-space: nowrap;
 }
 
 .tree-btn:hover,
@@ -315,6 +332,7 @@ header {
 .tree-arrow {
     font-size: 13px;
     font-weight: 700;
+    flex-shrink: 0;
 }
 
 .flyout-menu {
@@ -340,6 +358,7 @@ header {
 
 .flyout-btn {
     width: 100%;
+    min-height: 40px;
     margin-top: 0;
     padding: 9px 12px;
     font-size: 14px;
@@ -367,6 +386,7 @@ header {
     border-radius: 16px;
     padding: 20px 22px;
     min-height: 260px;
+    min-width: 0;
 }
 
 .detail-box h3 {
@@ -381,20 +401,6 @@ header {
     line-height: 1.65;
     color: #334155;
 }
-
-@media (max-width: 768px) {
-    .directory-layout {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .flyout-menu {
-        position: static;
-        margin-top: 6px;
-        min-width: 100%;
-        box-shadow: none;
-    }
-}
 /* ==================== [END] NESTED SUBMENU ==================== */
 
 /* ==================== [START] ORG CHART DIAGRAM / แผนผังโครงสร้างองค์กร ==================== */
@@ -405,6 +411,7 @@ header {
     padding: 24px 20px;
     margin-top: 16px;
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
     text-align: center;
 }
 
@@ -539,7 +546,7 @@ header {
 }
 /* ==================== [END] ORG CHART DIAGRAM ==================== */
 
-/* ==================== [START] EXEC BOARD CARD GRID / ผังคณะผู้บริหารและบุคลากร (ชิดกระชับ) ==================== */
+/* ==================== [START] EXEC BOARD CARD GRID / ผังคณะผู้บริหารและบุคลากร ==================== */
 .exec-board-wrap {
     margin-top: 12px;
     text-align: center;
@@ -630,13 +637,6 @@ header {
     margin: 2px 0 0;
     line-height: 1.25;
 }
-
-@media (max-width: 600px) {
-    .exec-member-card {
-        flex: 0 1 calc(50% - 6px);
-        max-width: none;
-    }
-}
 /* ==================== [END] EXEC BOARD CARD GRID ==================== */
 
 /* ==================== [START] CONTAINERS & TYPOGRAPHY / กล่องเนื้อหาและหัวข้อ ==================== */
@@ -644,6 +644,7 @@ main,
 .container,
 .form-container {
     max-width: 640px;
+    width: calc(100% - 32px);
     margin: 20px auto 44px;
     background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(8px);
@@ -789,35 +790,126 @@ button.back-button:hover {
 /* ==================== [END] STATUS BADGES ==================== */
 
 /* ==================== [START] RESPONSIVE / การปรับขนาดตามหน้าจอ ==================== */
-@media (max-width: 768px) {
-    .header-inner {
-        flex-direction: column;
-        align-items: flex-start;
+@media (max-width: 900px) {
+    header {
+        padding: 14px 16px;
+        position: static;
     }
 
+    .header-inner {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 14px;
+    }
+
+    .header-brand {
+        justify-content: center;
+    }
+
+    .header-text {
+        text-align: left;
+    }
+
+    .header-nav {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .directory-layout {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .flyout-menu {
+        position: static;
+        margin-top: 6px;
+        min-width: 100%;
+        box-shadow: none;
+    }
+}
+
+@media (max-width: 768px) {
     .hero-spacer {
-        min-height: calc(75vh - 200px);
+        min-height: 180px;
+    }
+
+    .home-panel {
+        width: calc(100% - 20px);
+        margin: 12px auto 36px;
+        padding: 24px 16px;
+        border-radius: 16px;
+    }
+
+    .sub-nav-tabs {
+        gap: 8px;
+        margin: 16px 0 20px;
+    }
+
+    .sub-tab-btn {
+        flex: 1 1 auto;
+        font-size: 14px;
+        padding: 10px 14px;
+    }
+
+    .detail-box {
+        padding: 16px 14px;
+        min-height: 180px;
+    }
+
+    .org-chart-wrapper {
+        padding: 16px 12px;
     }
 }
 
 @media (max-width: 600px) {
+    .header-brand {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+
+    .header-text {
+        text-align: center;
+    }
+
     .logo-circle {
-        width: 88px;
-        height: 88px;
+        width: 84px;
+        height: 84px;
     }
 
     .header-text h1 {
-        font-size: 24px;
+        font-size: 23px;
     }
 
     .header-text p {
-        font-size: 15px;
+        font-size: 14.5px;
+    }
+
+    .nav-link-btn {
+        padding: 8px 12px;
+        font-size: 13.5px;
+    }
+
+    .home-panel > h2,
+    h2 {
+        font-size: 21px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .exec-member-card {
+        flex: 0 1 calc(50% - 6px);
+        max-width: none;
     }
 
     .container,
-    .form-container,
-    .home-panel {
-        padding: 24px 18px;
+    .form-container {
+        width: calc(100% - 20px);
+        padding: 22px 16px;
+        border-radius: 16px;
     }
 }
 /* ==================== [END] RESPONSIVE ==================== */
