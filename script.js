@@ -1,6 +1,31 @@
+const STORAGE_KEY = "prakha_smart_complaints_v1";
+
 let isStaffLoggedIn = false;
 let isAlertSoundEnabled = true;
 let alertAudioCtx = null;
+
+const SAMPLE_COMPLAINTS = [
+    {
+        id: "PKH-1001",
+        name: "สมชาย ใจดี",
+        phone: "081-234-5678",
+        category: "ถนนชำรุด",
+        location: "หมู่ที่ 4 ต.แพรกหา",
+        detail: "ผิวถนนเป็นหลุมลึกบริเวณทางเข้าหมู่บ้าน ทำให้รถสัญจรลำบาก",
+        status: "กำลังดำเนินการ",
+        image: ""
+    },
+    {
+        id: "PKH-1002",
+        name: "สมหญิง รักสงบ",
+        phone: "089-876-5432",
+        category: "ไฟฟ้าส่องสว่าง",
+        location: "หมู่ที่ 2 ต.แพรกหา",
+        detail: "ไฟกิ่งส่องสว่างริมทางดับ 2 จุด ช่วงเวลากลางคืนมืดมาก",
+        status: "รับเรื่องแล้ว",
+        image: ""
+    }
+];
 
 function findFirstElement(ids) {
     for (const id of ids) {
@@ -16,9 +41,55 @@ function escapeHtml(value) {
         .split("<").join("&lt;")
         .split(">").join("&gt;")
         .split(String.fromCharCode(34)).join("&quot;")
-        .split(String.fromCharCode(39)).join("&#39;");
+        .split(String.fromCharCode(39)).join("'");
 }
 
+function getLocalComplaints() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(SAMPLE_COMPLAINTS));
+            return [...SAMPLE_COMPLAINTS];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...SAMPLE_COMPLAINTS];
+    } catch (err) {
+        return [...SAMPLE_COMPLAINTS];
+    }
+}
+
+function saveLocalComplaints(list) {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (err) {
+        console.warn("ไม่สามารถบันทึกลง localStorage ได้:", err);
+    }
+}
+
+function generateComplaintId() {
+    const num = Math.floor(1000 + Math.random() * 9000);
+    return `PKH-${num}`;
+}
+
+function analyzeTextByRule(detail) {
+    const text = detail.toLowerCase();
+    if (text.includes("ไฟ") || text.includes("หลอดไฟ") || text.includes("มืด")) {
+        return { category: "ไฟฟ้าส่องสว่าง", suggestion: "แนะนำส่งเรื่องให้กองช่างตรวจสอบระบบไฟฟ้าส่องสว่าง" };
+    }
+    if (text.includes("ถนน") || text.includes("หลุม") || text.includes("ทาง") || text.includes("ลาดยาง")) {
+        return { category: "ถนนชำรุด", suggestion: "แนะนำส่งเรื่องให้กองช่างสำรวจและซ่อมแซมผิวจราจร" };
+    }
+    if (text.includes("น้ำประปา") || text.includes("ประปา") || text.includes("น้ำไม่ไหล") || text.includes("ท่อแตก")) {
+        return { category: "น้ำประปา", suggestion: "แนะนำส่งเรื่องให้หน่วยงานรับผิดชอบน้ำประปาตรวจสอบ" };
+    }
+    if (text.includes("ขยะ") || text.includes("กลิ่น") || text.includes("เหม็น") || text.includes("สกปรก")) {
+        return { category: "ขยะและสิ่งแวดล้อม", suggestion: "แนะนำส่งเรื่องให้ส่วนงานสาธารณสุขและสิ่งแวดล้อมเข้าจัดเก็บ/ดูแล" };
+    }
+    if (text.includes("ท่อ") || text.includes("ระบายน้ำ") || text.includes("น้ำท่วม") || text.includes("อุดตัน")) {
+        return { category: "ท่อระบายน้ำ", suggestion: "แนะนำส่งเรื่องให้กองช่างตรวจสอบและลอกท่อระบายน้ำ" };
+    }
+    return { category: "อื่น ๆ", suggestion: "ระบบจัดหมวดหมู่เบื้องต้นเป็น อื่น ๆ เจ้าหน้าที่จะตรวจสอบและส่งต่อหน่วยงานที่เกี่ยวข้อง" };
+}
 
 function copyMunicipalityAddress(btnEl) {
     const addressText = "สำนักงานเทศบาลตำบลแพรกหา 581 หมู่ที่ 4 ตำบลแพรกหา อำเภอควนขนุน จังหวัดพัทลุง 93110";
@@ -254,34 +325,47 @@ if (reportForm) {
             const imageBase64 = await readFileAsBase64(selectedFile);
 
             const payload = {
-                name: document.getElementById("name").value.trim(),
-                phone: document.getElementById("phone").value.trim(),
-                category: document.getElementById("category").value,
-                location: document.getElementById("location").value.trim(),
-                detail: document.getElementById("detail").value.trim(),
+                name: document.getElementById("name")?.value.trim() || "",
+                phone: document.getElementById("phone")?.value.trim() || "",
+                category: document.getElementById("category")?.value || "อื่น ๆ",
+                location: document.getElementById("location")?.value.trim() || "",
+                detail: document.getElementById("detail")?.value.trim() || "",
                 image: imageBase64
             };
 
-            const response = await fetch("/api/complaints", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify(payload)
-            });
+            let createdData = null;
 
-            const result = await response.json();
+            try {
+                const response = await fetch("/api/complaints", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                if (response.ok && result && result.data) {
+                    createdData = result.data;
+                }
+            } catch (_) {
+                // ใช้โหมดจัดเก็บในเครื่องเมื่อไม่มี API ฝั่งเซิร์ฟเวอร์
+            }
 
-            if (!response.ok) {
-                throw new Error(result.error || "บันทึกข้อมูลไม่สำเร็จ");
+            if (!createdData) {
+                const currentList = getLocalComplaints();
+                createdData = {
+                    id: generateComplaintId(),
+                    ...payload,
+                    status: "รับเรื่องแล้ว"
+                };
+                currentList.unshift(createdData);
+                saveLocalComplaints(currentList);
             }
 
             playNotificationTone("new");
 
             alert(
                 "ส่งเรื่องร้องเรียนเรียบร้อยแล้ว!\n" +
-                "รหัสติดตามเรื่อง: " + result.data.id + "\n" +
-                "สถานะปัจจุบัน: " + result.data.status
+                "รหัสติดตามเรื่อง: " + createdData.id + "\n" +
+                "สถานะปัจจุบัน: " + createdData.status
             );
 
             this.reset();
@@ -317,18 +401,31 @@ async function analyzeProblem() {
             body: JSON.stringify({ detail })
         });
         const data = await response.json();
-
-        if (!response.ok) {
-            throw new Error(data.error || "วิเคราะห์ไม่สำเร็จ");
+        if (!response.ok || !data.category) {
+            throw new Error("no api");
         }
-
-        if (data.category && category) {
-            category.value = data.category;
-        }
+        if (category) category.value = data.category;
         result.innerText = `ผลการวิเคราะห์: ${data.category} — ${data.suggestion}`;
-    } catch (err) {
-        result.innerText = "เกิดข้อผิดพลาดในการวิเคราะห์ปัญหา";
+    } catch (_) {
+        const fallback = analyzeTextByRule(detail);
+        if (category) category.value = fallback.category;
+        result.innerText = `ผลการวิเคราะห์: ${fallback.category} — ${fallback.suggestion}`;
     }
+}
+
+async function fetchComplaintsList() {
+    try {
+        const response = await fetch("/api/complaints");
+        if (response.ok) {
+            const data = await response.json();
+            if (Array.isArray(data)) {
+                return data;
+            }
+        }
+    } catch (_) {
+        // ใช้ข้อมูลในเครื่องหากไม่มี /api/complaints
+    }
+    return getLocalComplaints();
 }
 
 async function trackComplaint() {
@@ -339,20 +436,16 @@ async function trackComplaint() {
     const keyword = inputEl.value.trim().toLowerCase();
 
     if (!keyword) {
-        resultDiv.innerHTML = "<p>กรุณากรอกชื่อผู้แจ้ง หรือบ้านเลขที่/ที่อยู่ก่อนครับ</p>";
+        resultDiv.innerHTML = "<p>กรุณากรอกรหัสติดตาม ชื่อผู้แจ้ง หรือบ้านเลขที่/ที่อยู่ก่อนครับ</p>";
         return;
     }
 
     resultDiv.innerHTML = "<p>กำลังค้นหาข้อมูล...</p>";
 
     try {
-        const response = await fetch("/api/complaints");
-        if (!response.ok) {
-            throw new Error("ดึงข้อมูลสถานะไม่สำเร็จ");
-        }
-        const list = await response.json();
+        const list = await fetchComplaintsList();
 
-        const matches = (Array.isArray(list) ? list : []).filter(item => {
+        const matches = list.filter(item => {
             const nameMatch = (item.name || "").toLowerCase().includes(keyword);
             const locationMatch = (item.location || "").toLowerCase().includes(keyword);
             const idMatch = (item.id || "").toLowerCase().includes(keyword);
@@ -418,16 +511,7 @@ async function loadStaffComplaints() {
     listDiv.innerHTML = "<p>กำลังโหลดรายการเรื่องร้องเรียน...</p>";
 
     try {
-        const response = await fetch("/api/complaints");
-        if (!response.ok) {
-            throw new Error("โหลดข้อมูลไม่สำเร็จ");
-        }
-        const complaints = await response.json();
-
-        if (!Array.isArray(complaints)) {
-            listDiv.innerHTML = "<p>รูปแบบข้อมูลไม่ถูกต้องครับ</p>";
-            return;
-        }
+        const complaints = await fetchComplaintsList();
 
         renderStaffSummary(complaints);
 
@@ -507,17 +591,17 @@ async function updateComplaintStatus(id, selectElId) {
     const newStatus = selectEl.value;
 
     try {
-        const response = await fetch(`/api/complaints/${encodeURIComponent(id)}/status`, {
-            method: "PATCH",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ status: newStatus })
-        });
-
-        const result = await response.json();
-        if (!response.ok) {
-            throw new Error(result.error || "อัปเดตสถานะไม่สำเร็จ");
+        try {
+            const response = await fetch(`/api/complaints/${encodeURIComponent(id)}/status`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: newStatus })
+            });
+            if (!response.ok) throw new Error("no api");
+        } catch (_) {
+            const list = getLocalComplaints();
+            const updated = list.map(item => String(item.id) === String(id) ? { ...item, status: newStatus } : item);
+            saveLocalComplaints(updated);
         }
 
         alert("อัปเดตสถานะเรียบร้อยแล้ว: " + newStatus);
@@ -532,13 +616,15 @@ async function deleteComplaint(id) {
     if (!confirmed) return;
 
     try {
-        const response = await fetch(`/api/complaints/${encodeURIComponent(id)}`, {
-            method: "DELETE"
-        });
-        const result = await response.json();
-
-        if (!response.ok) {
-            throw new Error(result.error || "ลบรายการไม่สำเร็จ");
+        try {
+            const response = await fetch(`/api/complaints/${encodeURIComponent(id)}`, {
+                method: "DELETE"
+            });
+            if (!response.ok) throw new Error("no api");
+        } catch (_) {
+            const list = getLocalComplaints();
+            const remaining = list.filter(item => String(item.id) !== String(id));
+            saveLocalComplaints(remaining);
         }
 
         alert("ลบเรื่องร้องเรียนเรียบร้อยแล้ว");
