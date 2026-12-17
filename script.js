@@ -1,4 +1,5 @@
 const STORAGE_KEY = "prakha_smart_complaints_v1";
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw_HzFDcCNwj10Z2EIJfjuTNMKpUI2Iodz2sEbz2fExtiACIOCg-8paR6rqLW3cCT72/exec";
 
 let isStaffLoggedIn = false;
 let isAlertSoundEnabled = true;
@@ -41,7 +42,7 @@ function escapeHtml(value) {
         .split("<").join("&lt;")
         .split(">").join("&gt;")
         .split(String.fromCharCode(34)).join("&quot;")
-        .split(String.fromCharCode(39)).join("'");
+        .split(String.fromCharCode(39)).join("&#39;");
 }
 
 function getLocalComplaints() {
@@ -69,6 +70,10 @@ function saveLocalComplaints(list) {
 function generateComplaintId() {
     const num = Math.floor(1000 + Math.random() * 9000);
     return `PKH-${num}`;
+}
+
+function hasValidWebAppUrl() {
+    return typeof WEB_APP_URL === "string" && WEB_APP_URL.startsWith("https://script.google.com/");
 }
 
 function analyzeTextByRule(detail) {
@@ -311,6 +316,33 @@ function readFileAsBase64(file) {
     });
 }
 
+async function createComplaintRecord(payload) {
+    const newId = generateComplaintId();
+    const record = {
+        id: newId,
+        ...payload,
+        status: "รับเรื่องแล้ว"
+    };
+
+    if (hasValidWebAppUrl()) {
+        const response = await fetch(WEB_APP_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "create", ...record })
+        });
+        const result = await response.json();
+        if (!response.ok || !result.ok) {
+            throw new Error(result.error || "บันทึกข้อมูลลง Google Sheet ไม่สำเร็จ");
+        }
+        return result.data || record;
+    }
+
+    const currentList = getLocalComplaints();
+    currentList.unshift(record);
+    saveLocalComplaints(currentList);
+    return record;
+}
+
 const reportForm = document.getElementById("reportForm");
 if (reportForm) {
     reportForm.addEventListener("submit", async function (event) {
@@ -333,32 +365,7 @@ if (reportForm) {
                 image: imageBase64
             };
 
-            let createdData = null;
-
-            try {
-                const response = await fetch("/api/complaints", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
-                });
-                const result = await response.json();
-                if (response.ok && result && result.data) {
-                    createdData = result.data;
-                }
-            } catch (_) {
-                // ใช้โหมดจัดเก็บในเครื่องเมื่อไม่มี API ฝั่งเซิร์ฟเวอร์
-            }
-
-            if (!createdData) {
-                const currentList = getLocalComplaints();
-                createdData = {
-                    id: generateComplaintId(),
-                    ...payload,
-                    status: "รับเรื่องแล้ว"
-                };
-                currentList.unshift(createdData);
-                saveLocalComplaints(currentList);
-            }
+            const createdData = await createComplaintRecord(payload);
 
             playNotificationTone("new");
 
@@ -394,36 +401,22 @@ async function analyzeProblem() {
 
     result.innerText = "กำลังให้ AI วิเคราะห์ปัญหา...";
 
-    try {
-        const response = await fetch("/api/analyze", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ detail })
-        });
-        const data = await response.json();
-        if (!response.ok || !data.category) {
-            throw new Error("no api");
-        }
-        if (category) category.value = data.category;
-        result.innerText = `ผลการวิเคราะห์: ${data.category} — ${data.suggestion}`;
-    } catch (_) {
-        const fallback = analyzeTextByRule(detail);
-        if (category) category.value = fallback.category;
-        result.innerText = `ผลการวิเคราะห์: ${fallback.category} — ${fallback.suggestion}`;
-    }
+    const analysis = analyzeTextByRule(detail);
+    if (category) category.value = analysis.category;
+    result.innerText = `ผลการวิเคราะห์: ${analysis.category} — ${analysis.suggestion}`;
 }
 
 async function fetchComplaintsList() {
-    try {
-        const response = await fetch("/api/complaints");
-        if (response.ok) {
-            const data = await response.json();
-            if (Array.isArray(data)) {
-                return data;
-            }
+    if (hasValidWebAppUrl()) {
+        const response = await fetch(WEB_APP_URL);
+        if (!response.ok) {
+            throw new Error("ดึงข้อมูลจาก Google Sheet ไม่สำเร็จ");
         }
-    } catch (_) {
-        // ใช้ข้อมูลในเครื่องหากไม่มี /api/complaints
+        const data = await response.json();
+        if (Array.isArray(data)) {
+            saveLocalComplaints(data);
+            return data;
+        }
     }
     return getLocalComplaints();
 }
@@ -446,9 +439,9 @@ async function trackComplaint() {
         const list = await fetchComplaintsList();
 
         const matches = list.filter(item => {
-            const nameMatch = (item.name || "").toLowerCase().includes(keyword);
-            const locationMatch = (item.location || "").toLowerCase().includes(keyword);
-            const idMatch = (item.id || "").toLowerCase().includes(keyword);
+            const nameMatch = String(item.name || "").toLowerCase().includes(keyword);
+            const locationMatch = String(item.location || "").toLowerCase().includes(keyword);
+            const idMatch = String(item.id || "").toLowerCase().includes(keyword);
             return nameMatch || locationMatch || idMatch;
         });
 
@@ -591,14 +584,17 @@ async function updateComplaintStatus(id, selectElId) {
     const newStatus = selectEl.value;
 
     try {
-        try {
-            const response = await fetch(`/api/complaints/${encodeURIComponent(id)}/status`, {
-                method: "PATCH",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ status: newStatus })
+        if (hasValidWebAppUrl()) {
+            const response = await fetch(WEB_APP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "updateStatus", id, status: newStatus })
             });
-            if (!response.ok) throw new Error("no api");
-        } catch (_) {
+            const result = await response.json();
+            if (!response.ok || !result.ok) {
+                throw new Error(result.error || "อัปเดตสถานะไม่สำเร็จ");
+            }
+        } else {
             const list = getLocalComplaints();
             const updated = list.map(item => String(item.id) === String(id) ? { ...item, status: newStatus } : item);
             saveLocalComplaints(updated);
@@ -616,12 +612,17 @@ async function deleteComplaint(id) {
     if (!confirmed) return;
 
     try {
-        try {
-            const response = await fetch(`/api/complaints/${encodeURIComponent(id)}`, {
-                method: "DELETE"
+        if (hasValidWebAppUrl()) {
+            const response = await fetch(WEB_APP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({ action: "delete", id })
             });
-            if (!response.ok) throw new Error("no api");
-        } catch (_) {
+            const result = await response.json();
+            if (!response.ok || !result.ok) {
+                throw new Error(result.error || "ลบรายการไม่สำเร็จ");
+            }
+        } else {
             const list = getLocalComplaints();
             const remaining = list.filter(item => String(item.id) !== String(id));
             saveLocalComplaints(remaining);
